@@ -1,34 +1,12 @@
 return {
   {
-    "brenoprata10/nvim-highlight-colors",
-    setup = function()
-      vim.opt.termguicolors = true
-      require("nvim-highlight-colors").setup({
-        enable_tailwind = true,
-        render = "virtual",
-      })
-    end
-  },
-  {
-    "akinsho/flutter-tools.nvim",
-    event = "VeryLazy",
+    'nvim-flutter/flutter-tools.nvim',
     lazy = false,
-    cond = not vim.g.vscode,
     dependencies = {
-      "nvim-lua/plenary.nvim",
-      "stevearc/dressing.nvim", -- optional for vim.ui.select
+      'nvim-lua/plenary.nvim',
+      'stevearc/dressing.nvim', -- optional for vim.ui.select
     },
-    config = function()
-      require("flutter-tools").setup({
-        ui = {
-          border = "rounded",
-        },
-        widget_guides = {
-          enabled = true,
-        },
-        fvm = true,
-      })
-    end,
+    config = true,
   },
 
   -- Go

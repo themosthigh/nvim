@@ -36,6 +36,7 @@ return {
             ignored = true,
             exclude = {
               ".git",
+              ".*/",
               "node_modules",
               "target",
               "build",

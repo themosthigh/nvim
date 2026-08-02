@@ -37,7 +37,7 @@ local options = {
   writebackup = false,
   ignorecase = true,
   spell = true,
-  spelllang = "en_us,en_gb,la,es",
+  -- spelllang = "en_us,en_gb,la,es",
   spelloptions = "camel",
 
   --search

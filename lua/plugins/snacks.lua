@@ -41,6 +41,7 @@ return {
               "build",
               "dist",
               "vendor",
+              ".next",
             }
           }
         }

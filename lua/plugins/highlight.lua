@@ -1,7 +1,7 @@
 local icons = require("builtin.ui.icons")
 
 return {
-  -- FIXME this is a todo
+  -- FIXME: this is a todo
   {
     "folke/todo-comments.nvim",
     Dependencies = { "nvim-lua/plenary.nvim" },

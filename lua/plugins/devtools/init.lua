@@ -1,4 +1,6 @@
 return {
+  { "folke/neoconf.nvim" },
+
   {
     "brenoprata10/nvim-highlight-colors",
     setup = function()
@@ -9,27 +11,28 @@ return {
       })
     end
   },
-  {
-    "akinsho/flutter-tools.nvim",
-    event = "VeryLazy",
-    lazy = false,
-    cond = not vim.g.vscode,
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "stevearc/dressing.nvim", -- optional for vim.ui.select
-    },
-    config = function()
-      require("flutter-tools").setup({
-        ui = {
-          border = "rounded",
-        },
-        widget_guides = {
-          enabled = true,
-        },
-        fvm = true,
-      })
-    end,
-  },
+
+  -- {
+  --   "akinsho/flutter-tools.nvim",
+  --   event = "VeryLazy",
+  --   lazy = false,
+  --   cond = not vim.g.vscode,
+  --   dependencies = {
+  --     "nvim-lua/plenary.nvim",
+  --     "stevearc/dressing.nvim", -- optional for vim.ui.select
+  --   },
+  --   config = function()
+  --     require("flutter-tools").setup({
+  --       ui = {
+  --         border = "rounded",
+  --       },
+  --       widget_guides = {
+  --         enabled = true,
+  --       },
+  --       fvm = true,
+  --     })
+  --   end,
+  -- },
 
   -- Go
   {
@@ -37,7 +40,6 @@ return {
     dependencies = { -- optional packages
       "ray-x/guihua.lua",
       "neovim/nvim-lspconfig",
-      "nvim-treesitter/nvim-treesitter",
     },
     opts = {
       diagnostic = {  -- set diagnostic to false to disable vim.diagnostic setup
@@ -78,14 +80,4 @@ return {
   --     require('kulala').setup()
   --   end
   -- },
-
-
-  -- MDX
-  {
-    "davidmh/mdx.nvim",
-    lazy = true,
-    ft = { "md", "mdx", "mdoc" },
-    config = true,
-    dependencies = { "nvim-treesitter/nvim-treesitter" }
-  },
 }

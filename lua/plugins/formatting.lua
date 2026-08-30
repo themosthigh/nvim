@@ -12,9 +12,7 @@ local auto_format_pattern = {
 
 -- Use a sub-list to run only the first available formatter
 local pretty = {
-  "biome",
-  "prettierd",
-  "prettier",
+  "oxfmt",
   stop_after_first = true,
   lsp_format = "format",
 }
@@ -63,7 +61,6 @@ return {
         markdown = pretty,
 
         go = { "gofumpt", "goimports-reviser", "golines" },
-        rust = { "rustfmt" },
         cpp = { "clang-format" },
         python = { "black" },
         kotlin = { "ktlint" },
@@ -74,10 +71,12 @@ return {
         nix = { lsp_format = "first", "nixfmt" },
 
         php = { "phpcbf", "php-cs-fixer" },
+
+        rust = { lsp_format = "first", "leptosfmt" },
       },
       format_on_save = function(bufnr)
         -- Disable with a global or buffer-local variable
-        if vim.g.disable_autailwindcsstoformactip or vim.b[bufnr].disable_autoformat then
+        if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
           return
         end
         return { timeout_ms = 500, lsp_format = "fallback" }
@@ -87,6 +86,10 @@ return {
         pgformatter = {
           -- Optional: add command line arguments
           prepend_args = { "--spaces", "4", "--keyword-case", "2" },
+        },
+        leptosfmt = {
+          -- Optional: add command line arguments
+          prepend_args = { "--rustfmt" },
         },
       }
     })

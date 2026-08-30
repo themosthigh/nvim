@@ -33,7 +33,7 @@ return {
     -- "vala_ls",
     "zls",   -- zig
     -- "nil_ls", -- nix
-    "vuels", -- vue
+    -- "vuels", -- vue
   },
 
   markup_files = {
